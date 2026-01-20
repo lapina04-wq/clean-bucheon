@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>청렴 실천 버튼</title>
+    <style>
+        body { font-family: sans-serif; text-align: center; padding: 20px; background-color: #e0f7fa; }
+        #btn {
+            background-color: #00acc1; color: white; border: none;
+            width: 200px; height: 200px; border-radius: 50%;
+            font-size: 24px; font-weight: bold; cursor: pointer;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+            transition: transform 0.1s;
+        }
+        #btn:active { transform: scale(0.9); background-color: #00838f; }
+        p { margin-top: 20px; color: #006064; font-weight: bold; }
+    </style>
+</head>
+<body>
+    <h2>👇 버튼을 연타하세요!</h2>
+    <button id="btn" onclick="addCount()">청렴<br>에너지<br>보내기</button>
+    <p>여러분의 힘이 대형 스크린의<br>나무를 키웁니다!</p>
+
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/9.22.0/firebase-app.js";
+        import { getDatabase, ref, runTransaction } from "https://www.gstatic.com/firebasejs/9.22.0/firebase-database.js";
+
+        // [중요] 아까 복사한 설정 코드를 아래에 붙여넣으세요.
+        const firebaseConfig = {
+  apiKey: "AIzaSyDgK3B1S8jBkS9EpekiS6SjS9w8wQnPA8I",
+  authDomain: "integrity-59795.firebaseapp.com",
+  databaseURL: "https://integrity-59795-default-rtdb.firebaseio.com",
+  projectId: "integrity-59795",
+  storageBucket: "integrity-59795.firebasestorage.app",
+  messagingSenderId: "867069933066",
+  appId: "1:867069933066:web:926bac09ad84e4462891f3",
+  measurementId: "G-S7FNP50TPH"
+};
+
+        const app = initializeApp(firebaseConfig);
+        const db = getDatabase(app);
+
+        // 전역 함수로 만들기 위해 window 객체에 할당
+        window.addCount = function() {
+            const countRef = ref(db, 'clicks');
+            runTransaction(countRef, (currentCount) => {
+                return (currentCount || 0) + 1;
+            });
+            
+            // 버튼 클릭 효과 (진동 등)
+            if(navigator.vibrate) navigator.vibrate(50);
+        };
+    </script>
+</body>
+</html>
